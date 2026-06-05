@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens as CSS custom properties ── */
+:root {
+  /* Brand */
+  --brand-primary: #8B5E3C;
+  --brand-primary-hover: #7A4F30;
+  --brand-primary-light: #F0E6DA;
+
+  /* Surfaces */
+  --background: #FAF8F5;
+  --foreground: #2D2A26;
+  --surface: #FFFFFF;
+  --surface-raised: #FDFCFB;
+  --surface-muted: #F5F0EB;
+
+  /* Text */
+  --text-primary: #2D2A26;
+  --text-secondary: #8A8580;
+  --text-tertiary: #B5AEA5;
+
+  /* Borders */
+  --border-default: #E8E4DF;
+  --border-subtle: #EFECE8;
+
+  /* Sidebar */
+  --sidebar-width: 240px;
+  --chat-panel-width: 320px;
+  --topbar-height: 64px;
+}
+
+/* ── Base resets ── */
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-page text-warm-900 font-sans;
+    color: var(--foreground);
+    background: var(--background);
+  }
+
+  /* ── Editorial typography ── */
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+
+  h1 {
+    @apply text-3xl font-normal tracking-tight;
+  }
+
+  h2 {
+    @apply text-2xl font-normal;
+  }
+
+  h3 {
+    @apply text-xl font-normal;
+  }
+
+  /* Section labels (MORNING, AFTERNOON, etc.) */
+  .section-label {
+    @apply text-xs font-semibold tracking-editorial uppercase text-warm-500;
+  }
+}
+
+/* ── Reusable component classes ── */
+@layer components {
+  /* Nav item base */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium
+           text-warm-600 transition-all duration-200 ease-out
+           hover:bg-warm-50 hover:text-warm-800 cursor-pointer;
+  }
+
+  .nav-item--active {
+    @apply text-brand-500 bg-brand-50/50 relative;
+  }
+
+  .nav-item--active::before {
+    content: "";
+    @apply absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-r-full bg-brand-500;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-surface rounded-xl shadow-card transition-shadow duration-200;
+  }
+
+  .card:hover {
+    @apply shadow-card-hover;
+  }
+
+  /* Pill / badge */
+  .pill {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full
+           text-2xs font-medium uppercase tracking-editorial
+           border border-warm-200 text-warm-600 bg-surface;
+  }
+
+  /* Chat bubble */
+  .chat-bubble {
+    @apply bg-surface-muted rounded-xl rounded-tl-sm p-4 text-sm leading-relaxed
+           text-warm-800 border-l-2 border-brand-500;
+  }
+
+  /* Quick action button (pill buttons in chat) */
+  .chat-action {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-medium
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .chat-action--primary {
+    @apply bg-brand-500 text-white hover:bg-brand-600;
+  }
+
+  .chat-action--secondary {
+    @apply bg-surface border border-warm-200 text-warm-700 hover:bg-warm-50;
+  }
+
+  /* Quick tip card in chat */
+  .chat-tip {
+    @apply border-l-2 border-brand-500 pl-3 py-1 text-sm italic text-warm-600;
+  }
+}
+
+/* ── Scrollbar styling ── */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-default) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--border-default);
+    border-radius: 9999px;
+  }
+}
